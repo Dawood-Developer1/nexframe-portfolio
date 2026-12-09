@@ -1,9 +1,6 @@
-// Demo-prep: serves /locales.json in dev and emits it into the build output.
-// Copy next to vite.config.ts, fix the import path to src/i18n/locales.ts, and add
-// localesManifest() to `plugins`. The manifest is derived from SUPPORTED, so it can never
-// drift from what the site actually renders.
+// Serves /locales.json in development and emits it into the production build.
 import type { Plugin } from "vite";
-import { localeManifest } from "./client/src/i18n/locales";
+import { localeManifest } from "./src/i18n/locales";
 
 export function localesManifest(): Plugin {
   const body = () => JSON.stringify(localeManifest(), null, 2) + "\n";
