@@ -1,29 +1,16 @@
 import { Toaster } from "@/components/ui/sonner";
-import NotFound from "@/pages/NotFound";
-import { Route, Router as WouterRouter, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
-function Router() {
-  return (
-    <WouterRouter base="/nexframe-portfolio">
-      <Switch>
-        <Route path={"/"} component={Home} />
-        <Route path={"/404"} component={NotFound} />
-        <Route component={NotFound} />
-      </Switch>
-    </WouterRouter>
-  );
-}
-
-// Theme lock: the launch page is a dark keynote stage, so the theme is fixed to dark.
+// This portfolio is a single-page experience. Rendering Home directly avoids
+// client-side route matching issues on GitHub Pages project-site URLs.
 function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="dark">
         <Toaster />
-        <Router />
+        <Home />
       </ThemeProvider>
     </ErrorBoundary>
   );
